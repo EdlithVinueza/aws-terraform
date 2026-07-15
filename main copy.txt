@@ -1,0 +1,36 @@
+# Configuracion basica de terraform
+terraform {
+  required_version = ">= 1.8.0"
+  required_providers {
+    aws = {
+        source = "hashicorp/aws"
+        version = "~> 6.0"
+    }
+  }
+}
+#Configuracion del provider
+provider "aws" {
+  #region
+  region = "us-east-1"
+}
+
+#configuracion de la instancia EC2
+resource "aws_instance" "servidor_web" {
+  #declarar variables
+  ami = "ami-01edba92f9036f76e"
+  instance_type = "t2.medium"
+  tags = {
+    Name = "Mi Servidor Web"
+  }
+  key_name = "mi-par-linux"
+  associate_public_ip_address = true
+}
+
+#impresion de salida Outputs
+output "intancia_id" {
+  value = aws_instance.servidor_web.id
+}
+output "ip_publica" {
+    value = aws_instance.servidor_web.public_ip
+  
+}
